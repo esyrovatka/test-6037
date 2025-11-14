@@ -1,0 +1,68 @@
+@use "@/assets/styles/_mixins";
+@use "@/assets/styles/_variables" as *;
+
+.wrapper {
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+}
+
+.slide {
+  flex: 0 0 auto;
+  width: max-content;
+  display: flex;
+
+  &__info {
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    border: 1px solid $stroke-primary;
+    border-radius: 100px;
+    padding: 12px 16px;
+  }
+
+  &__day {
+    font-size: 14px;
+  }
+}
+
+.selected {
+  background-color: $surface-active;
+  color: $text-accent;
+  font-weight: 500;
+}
+
+.nav {
+  display: none;
+
+  button {
+    all: unset;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+  }
+
+  .prevBtn {
+    left: -40px;
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  .nextBtn {
+    right: -40px;
+  }
+
+  @include mixins.media(tablet) {
+    display: flex;
+  }
+}

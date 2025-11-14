@@ -1,0 +1,23 @@
+@use "@/assets/styles/_mixins";
+@use "@/assets/styles/_variables" as *;
+
+.header {
+  display: none;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+
+  &__container {
+    max-width: 1210px;
+    margin: 0 auto;
+    padding: 20px 20px 27px;
+  }
+
+  &__title {
+    color: $white;
+    font-size: 22px;
+  }
+
+  @include mixins.media(tablet) {
+    display: block;
+  }
+}

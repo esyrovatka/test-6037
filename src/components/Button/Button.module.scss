@@ -1,0 +1,35 @@
+@use "@/assets/styles/_variables" as *;
+
+.btn {
+  max-width: 370px;
+  width: 100%;
+  color: $white;
+  padding: 18px;
+  background-color: $primary-text;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 3%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border: none;
+
+  &:disabled {
+    background-color: #dadbe8;
+    cursor: not-allowed;
+  }
+
+  &:not(:disabled):hover {
+    background-color: $btn-hover;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    cursor: pointer;
+  }
+
+  &:not(:disabled):active {
+    background-color: $btn-active;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  }
+}

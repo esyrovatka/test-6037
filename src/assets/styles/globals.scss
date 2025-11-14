@@ -1,0 +1,38 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  color: $primary-text;
+  background-color: $primary50;
+  background: $primary50;
+  background-image: url("/images/bg-mob.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  position: relative;
+  background-position: center;
+
+  font-family: $font-poppins;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @include media(tablet) {
+    background-image: url("/images/bg-tab.png");
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
