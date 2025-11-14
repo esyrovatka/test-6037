@@ -21,19 +21,20 @@ const BookSession: FC = () => {
   return (
     <div className={`${styles.session} ${kaiseiTokumin.variable}`}>
       <div className={styles.session__container}>
-        <div className={styles.session__header}>
-          <Image className={styles.session__avatar} alt="avatar" width={120} height={120} src="/images/avatar.png" />
-          <div className={styles["session__header-info"]}>
-            <h3 className={styles.session__title}>Book a Session</h3>
-            <p className={styles.session__text}>Choose a date and time that is convenient for you to e-meet your stylist</p>
-          </div>
-        </div>
-
         <div className={styles.session__main}>
-          <DaySlider slides={dayList} selectedDay={selectedData.day} handleChangeSelectedDay={value => handleChangeData("day", value)} />
-          {selectedData.day && (
-            <TimeSlider slides={timeList} selectedTime={selectedData.time} handleChangeSelectedTime={value => handleChangeData("time", value)} />
-          )}
+          <div className={styles.session__header}>
+            <Image className={styles.session__avatar} alt="avatar" width={120} height={120} src="/images/avatar.png" />
+            <div className={styles["session__header-info"]}>
+              <h3 className={styles.session__title}>Book a Session</h3>
+              <p className={styles.session__text}>Choose a date and time that is convenient for you to e-meet your stylist</p>
+            </div>
+          </div>
+          <div className={styles.session__sliders}>
+            <DaySlider slides={dayList} selectedDay={selectedData.day} handleChangeSelectedDay={value => handleChangeData("day", value)} />
+            {selectedData.day && (
+              <TimeSlider slides={timeList} selectedTime={selectedData.time} handleChangeSelectedTime={value => handleChangeData("time", value)} />
+            )}
+          </div>
         </div>
         <div className={styles.session__action}>
           <Button label="Confirm" onClick={handleClick} disabled={!selectedData.day || !selectedData.time} />
